@@ -1,8 +1,13 @@
 module.exports = {
+  trailingSlash: `never`,
   siteMetadata: {
     title: `Shirlie Randall`,
+    siteUrl: `https://shirlierandall.com`,
     description: `Award-quality British female voiceover artist with 20+ years' experience. Currently the voice of Global's Smooth Radio Network. Clients include Disney, NHS & Sky.`,
     author: `@shirlierandall`,
+    email: `hello@shirlierandall.com`,
+    telephone: `+447825248481`,
+    socialImage: `/shirlie-randall.jpg`,
   },
   plugins: [
     `gatsby-plugin-gatsby-cloud`,
@@ -19,8 +24,8 @@ module.exports = {
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: `gatsby-starter-default`,
-        short_name: `starter`,
+        name: `Shirlie Randall Voice-over Artist`,
+        short_name: `Shirlie Randall`,
         start_url: `/`,
         background_color: `#F6F8FE`,
         theme_color: `#f7c0c4`,

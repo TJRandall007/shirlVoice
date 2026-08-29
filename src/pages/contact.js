@@ -23,7 +23,8 @@ const Intro = () => (
 const Contact = ({ location }) => (
   <Layout location={location}>
     <SEO
-      title="Contact Shirlie Randall | Voice-over Enquiries"
+      title="Contact Shirlie Randall"
+      pathname={location.pathname}
       description="Contact British female voice-over artist Shirlie Randall for availability, rates, custom auditions and studio recording enquiries."
     />
     <Lead title="Contact Shirlie Randall" />

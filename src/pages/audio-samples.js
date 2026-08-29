@@ -197,7 +197,8 @@ const Showreels = ({ location }) => (
   <Layout location={location}>
     <RecoilRoot>
       <SEO
-        title="British Voice-over Demos | Commercial & Radio Imaging"
+        title="British Female Voice-over Demos"
+        pathname={location.pathname}
         description="Listen to Shirlie Randall’s British female voice-over demos for commercials, radio imaging, corporate narration, continuity, jingles and singing."
       />
       <Lead title="Shirlie Randall — British Voice-over Demos" />

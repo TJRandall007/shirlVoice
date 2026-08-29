@@ -67,7 +67,7 @@ function Client({ name, fileName, i }) {
     setReduceMotion(motionQuery.matches);
 
     window.addEventListener("resize", handleResize);
-    const handleMotionChange = event => setReduceMotion(event.matches);
+    const handleMotionChange = (event) => setReduceMotion(event.matches);
     motionQuery.addListener(handleMotionChange);
 
     return () => {
@@ -108,6 +108,10 @@ export default function Clients(props) {
 
 const ClientsContainer = styled.section`
   background: white;
+
+  @media (min-width: 1024px) {
+    padding-top: 3rem !important;
+  }
 `;
 
 const ClientsGrid = styled.div``;

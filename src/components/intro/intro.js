@@ -230,7 +230,7 @@ const IntroContainer = styled.div`
 
 const IntroGrid = styled.div`
   position: relative;
-  padding-bottom: 200px;
+  padding-bottom: 96px;
 `;
 
 const IntroGridMobile = styled.div`

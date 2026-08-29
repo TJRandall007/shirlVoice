@@ -134,6 +134,8 @@ export default function Player(props) {
         <Volume>
           {volumes.map((level, index) => (
             <Bar
+              type="button"
+              aria-label={`Set volume to ${level.height} percent`}
               key={level.height}
               style={{ height: `${level.height}%` }}
               className={level.active ? "active" : ""}
@@ -141,8 +143,21 @@ export default function Player(props) {
             />
           ))}
         </Volume>
-        <Button className={playing ? "" : "play"} onClick={handleButtonPress} />
-        <Seeker ref={seekRef} onClick={handleSeek}>
+        <Button
+          type="button"
+          aria-label={`${playing ? "Pause" : "Play"} ${props.title}`}
+          className={playing ? "" : "play"}
+          onClick={handleButtonPress}
+        />
+        <Seeker
+          ref={seekRef}
+          onClick={handleSeek}
+          role="progressbar"
+          aria-label={`${props.title} playback progress`}
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow={Math.round(percent)}
+        >
           <SeekerPip
             style={{ left: `${percent}%`, opacity: `${percent > 0 ? 1 : 0}` }}
           />
@@ -230,7 +245,7 @@ const Volume = styled.div`
   z-index: 10;
 `;
 
-const Bar = styled.div`
+const Bar = styled.button`
   width: 5px;
   height: 100%;
   background: black;
@@ -239,6 +254,8 @@ const Bar = styled.div`
   float: left;
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
   z-index: 10;
+  border: 0;
+  padding: 0;
 
   &:hover {
     cursor: pointer;

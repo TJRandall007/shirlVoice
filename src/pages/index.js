@@ -16,12 +16,13 @@ export default function IndexPage(props) {
     <Layout location={props.location}>
       <RecoilRoot>
         <SEO
-          title="British Female Voice-over Artist — Commercials & Radio"
+          title="British Female Voice-over Artist"
+          pathname={props.location.pathname}
           description="Shirlie Randall is a warm, versatile British female voice-over artist with over 25 years’ experience in commercials, radio imaging, corporate narration and e-learning."
         />
         <Hero
           lead="Shirlie Randall"
-          sub="British female voice-over artist for commercials, radio imaging, corporate narration and e-learning."
+          sub="British female voice‑over artist for commercials, radio imaging, corporate narration and e‑learning."
           supporting="Warm, versatile and broadcast-ready, with over 25 years’ experience."
         />
         <TrustLine className="text-center">

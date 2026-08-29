@@ -20,14 +20,18 @@ const loadYouTubeApi = () => {
   if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
 
   if (!youtubeApiPromise) {
-    youtubeApiPromise = new Promise(resolve => {
+    youtubeApiPromise = new Promise((resolve) => {
       const previousReady = window.onYouTubeIframeAPIReady;
       window.onYouTubeIframeAPIReady = () => {
         if (previousReady) previousReady();
         resolve(window.YT);
       };
 
-      if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+      if (
+        !document.querySelector(
+          'script[src="https://www.youtube.com/iframe_api"]'
+        )
+      ) {
         const script = document.createElement("script");
         script.src = "https://www.youtube.com/iframe_api";
         document.head.appendChild(script);
@@ -45,16 +49,16 @@ const VideoPlayer = ({ id, title }) => {
     let player;
     let cancelled = false;
 
-    loadYouTubeApi().then(YT => {
+    loadYouTubeApi().then((YT) => {
       if (!YT || cancelled || !iframeRef.current) return;
 
       player = new YT.Player(iframeRef.current, {
         events: {
-          onReady: event => videoPlayers.add(event.target),
-          onStateChange: event => {
+          onReady: (event) => videoPlayers.add(event.target),
+          onStateChange: (event) => {
             if (event.data !== YT.PlayerState.PLAYING) return;
 
-            videoPlayers.forEach(otherPlayer => {
+            videoPlayers.forEach((otherPlayer) => {
               if (otherPlayer !== event.target) otherPlayer.pauseVideo();
             });
           },
@@ -117,7 +121,8 @@ const Intro = () => (
 const Showreels = ({ location }) => (
   <Layout location={location}>
     <SEO
-      title="Voice-over Video Portfolio | TV & Corporate Work"
+      title="Voice-over Video Portfolio"
+      pathname={location.pathname}
       description="Explore Shirlie Randall’s British voice-over portfolio across TV advertising, corporate films, explainer videos, continuity and online campaigns."
     />
     <Lead title="Shirlie Randall — Voice-over Video Portfolio" />

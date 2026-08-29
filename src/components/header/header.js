@@ -68,6 +68,9 @@ function NavigationMobileComponent({ path }) {
   return (
     <>
       <button
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded={open}
         className={`${
           open ? "text-pink-300" : "text-black-600"
         } absolute top-4 right-4 active:bg-none focus:outline-none z-10`}
@@ -82,6 +85,8 @@ function NavigationMobileComponent({ path }) {
           className="absolute left-0 right-0 pr-14 bg-pink-100 z-20"
         >
           <button
+            type="button"
+            aria-label="Close navigation menu"
             className="absolute top-4 right-4 active:bg-none focus:outline-none z-10"
             onClick={handleMenuToggle}
           >

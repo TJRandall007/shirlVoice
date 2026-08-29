@@ -26,6 +26,10 @@ const FloatImage1 = ({ resi }) => {
             className="shadow-2xl"
             src={About1Image}
             alt="Young Shirlie Randall"
+            width="388"
+            height="442"
+            loading="lazy"
+            decoding="async"
           />
         </Float1>
       </Parallax>
@@ -34,7 +38,15 @@ const FloatImage1 = ({ resi }) => {
 
   return (
     <Float1 className="my-12 md:w-80 md:mx-auto">
-      <img className="" src={About1Image} alt="Young Shirlie Randall" />
+      <img
+        className=""
+        src={About1Image}
+        alt="Young Shirlie Randall"
+        width="388"
+        height="442"
+        loading="lazy"
+        decoding="async"
+      />
     </Float1>
   );
 };
@@ -48,6 +60,10 @@ const FloatImage2 = ({ resi }) => {
             className="shadow-2xl"
             src={About2Image}
             alt="Shirlie Randall voiceover for Heart FM"
+            width="400"
+            height="604"
+            loading="lazy"
+            decoding="async"
           />
         </Parallax>
       </Float2>
@@ -60,6 +76,10 @@ const FloatImage2 = ({ resi }) => {
         className=""
         src={About2Image}
         alt="Shirlie Randall voiceover for Heart FM"
+        width="400"
+        height="604"
+        loading="lazy"
+        decoding="async"
       />
     </Float2>
   );
@@ -74,6 +94,10 @@ const FloatImage3 = ({ resi }) => {
             className="shadow-2xl"
             src={About3Image}
             alt="Shirlie Randall smiling"
+            width="400"
+            height="604"
+            loading="lazy"
+            decoding="async"
           />
         </Parallax>
       </Float3>
@@ -82,7 +106,15 @@ const FloatImage3 = ({ resi }) => {
 
   return (
     <Float3 className="my-12 md:w-80 md:mx-auto">
-      <img className="" src={About3Image} alt="Shirlie Randall smiling" />
+      <img
+        className=""
+        src={About3Image}
+        alt="Shirlie Randall smiling"
+        width="400"
+        height="604"
+        loading="lazy"
+        decoding="async"
+      />
     </Float3>
   );
 };
@@ -109,7 +141,8 @@ const About = ({ location }) => {
   return (
     <Layout location={location}>
       <SEO
-        title="About Shirlie Randall | British Female Voice-over Artist"
+        title="About Shirlie Randall"
+        pathname={location.pathname}
         description="Meet Shirlie Randall, an award-winning British female voice-over artist with over 25 years’ experience in commercials, radio imaging, narration and e-learning."
       />
       <Lead title="About Shirlie Randall" />

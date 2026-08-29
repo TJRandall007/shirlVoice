@@ -92,7 +92,8 @@ const Studio = ({ location }) => (
   <RecoilRoot>
     <Layout location={location}>
       <SEO
-        title="Professional Voice-over Studio in Kent | Remote Sessions"
+        title="Professional Voice-over Studio in Kent"
+        pathname={location.pathname}
         description="Broadcast-quality voice-over studio in Kent with a Sennheiser MKH 416, acoustically treated room and remote direction via Source-Connect or Cleanfeed."
       />
       <Lead title="Professional Voice-over Studio in Kent" />

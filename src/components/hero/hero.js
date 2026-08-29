@@ -51,15 +51,34 @@ export default function Hero(props) {
 
           {resi > 1 ? (
             <ImageContainer>
-              <img className="w-2/3" src={SmileImage} alt="Shirlie Randall" />
+              <img
+                className="w-2/3"
+                src={SmileImage}
+                alt="Shirlie Randall"
+                width="920"
+                height="900"
+                decoding="async"
+              />
             </ImageContainer>
           ) : resi > 0 ? (
             <ImageContainerTablet>
-              <img src={SmileImage} alt="Shirlie Randall" />
+              <img
+                src={SmileImage}
+                alt="Shirlie Randall"
+                width="920"
+                height="900"
+                decoding="async"
+              />
             </ImageContainerTablet>
           ) : (
             <ImageContainerMobile>
-              <img src={SmileImage} alt="Shirlie Randall" />
+              <img
+                src={SmileImage}
+                alt="Shirlie Randall"
+                width="920"
+                height="900"
+                decoding="async"
+              />
             </ImageContainerMobile>
           )}
         </div>
@@ -84,6 +103,10 @@ const HeroContainer = styled.div`
 const Headers = styled.div`
   position: relative;
   z-index: 2;
+
+  @media (min-width: 641px) {
+    width: 44%;
+  }
 `;
 
 const Sub = styled.h2`
@@ -112,6 +135,19 @@ const ImageContainer = styled.div`
     padding: 0;
     float: right;
   }
+
+  @media (min-width: 641px) {
+    width: 55%;
+    right: 0;
+
+    img {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    width: 48%;
+  }
 `;
 
 const ImageContainerTablet = styled.div`
@@ -126,6 +162,15 @@ const ImageContainerTablet = styled.div`
     margin: 0;
     padding: 0;
     float: right;
+  }
+
+  @media (min-width: 641px) {
+    width: 55%;
+    right: 0;
+
+    img {
+      width: 100%;
+    }
   }
 `;
 

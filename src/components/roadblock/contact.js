@@ -98,17 +98,32 @@ export const Contact = () => (
       <ContactActions />
       <ul className="flex justify-center py-8">
         <Icon>
-          <a href="https://twitter.com/shirlierandall" target="_blank">
+          <a
+            href="https://twitter.com/shirlierandall"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Shirlie Randall on X"
+          >
             <Twitter />
           </a>
         </Icon>
         <Icon>
-          <a href="https://www.instagram.com/shirlierandall/" target="_blank">
+          <a
+            href="https://www.instagram.com/shirlierandall/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Shirlie Randall on Instagram"
+          >
             <Instagram />
           </a>
         </Icon>
         <Icon>
-          <a href="https://www.facebook.com/shirlie.randall/" target="_blank">
+          <a
+            href="https://www.facebook.com/shirlie.randall/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Shirlie Randall on Facebook"
+          >
             <Facebook />
           </a>
         </Icon>
@@ -116,6 +131,8 @@ export const Contact = () => (
           <a
             href="https://www.linkedin.com/in/shirlie-randall-4b4a9565/"
             target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Shirlie Randall on LinkedIn"
           >
             <LinkedIn />
           </a>
@@ -124,6 +141,8 @@ export const Contact = () => (
           <a
             href="https://www.youtube.com/channel/UCK-jWHW4pfzZSJXM6IbTQMw"
             target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Shirlie Randall on YouTube"
           >
             <YouTube />
           </a>
@@ -131,7 +150,12 @@ export const Contact = () => (
       </ul>
 
       <Badges>
-        <Badge className="w-36 md:w-44 lg:w-64" src={ovcwinner} />
+        <Badge
+          className="w-36 md:w-44 lg:w-64"
+          src={ovcwinner}
+          alt="One Voice Awards winner 2021"
+          loading="lazy"
+        />
         <AwardText>One Voice Awards winner, 2021</AwardText>
       </Badges>
     </ContainerDefault>
