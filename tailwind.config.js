@@ -3,7 +3,7 @@ module.exports = {
     removeDeprecatedGapUtilities: true,
     purgeLayersByDefault: true,
   },
-  purge: { enabled: true, content: ["./src/**/*.js", "./src/**/**/*.js"] },
+  purge: { enabled: true, content: [`${__dirname}/src/**/*.js`] },
   theme: {
     extend: {},
   },

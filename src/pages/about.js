@@ -141,7 +141,7 @@ const About = ({ location }) => {
   return (
     <Layout location={location}>
       <SEO
-        title="About Shirlie Randall"
+        title="About the Voice-over Artist"
         pathname={location.pathname}
         description="Meet Shirlie Randall, an award-winning British female voice-over artist with over 25 years’ experience in commercials, radio imaging, narration and e-learning."
       />
@@ -193,9 +193,9 @@ const About = ({ location }) => {
             <Sub>Studio and remote sessions</Sub>
             <p>
               I record from a purpose-built, soundproof and acoustically treated
-              studio in Kent. Clients can direct sessions using Source-Connect,
-              Cleanfeed, Zoom, Microsoft Teams or Google Meet, and I can also
-              travel to studios in London and elsewhere.
+              <a href="/studio">studio in Kent</a>. Clients can direct sessions
+              using Source-Connect, Cleanfeed, Zoom, Microsoft Teams or Google
+              Meet, and I can also travel to studios in London and elsewhere.
             </p>
 
             <Sub>Professional development</Sub>
@@ -227,8 +227,8 @@ const About = ({ location }) => {
               <dt>How much does a professional voice-over cost?</dt>
               <dd>
                 Rates depend on recording length, usage, platform, territory and
-                campaign duration. Contact Shirlie for a clear, no-obligation
-                quotation.
+                campaign duration. <a href="/contact">Contact Shirlie</a> for a
+                clear, no-obligation quotation.
               </dd>
               <dt>Can I request a custom audition?</dt>
               <dd>

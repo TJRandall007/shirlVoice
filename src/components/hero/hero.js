@@ -41,10 +41,10 @@ export default function Hero(props) {
           </Headers>
 
           {resi > 0 ? (
-            <Action to="/audio-samples/" value="Listen to my voice reels" />
+            <Action to="/audio-samples" value="Listen to my voice reels" />
           ) : (
             <ActionHeroMobile
-              to="/audio-samples/"
+              to="/audio-samples"
               value="Listen to my voice reels"
             />
           )}
@@ -58,6 +58,7 @@ export default function Hero(props) {
                 width="920"
                 height="900"
                 decoding="async"
+                fetchPriority="high"
               />
             </ImageContainer>
           ) : resi > 0 ? (
@@ -68,6 +69,7 @@ export default function Hero(props) {
                 width="920"
                 height="900"
                 decoding="async"
+                fetchPriority="high"
               />
             </ImageContainerTablet>
           ) : (
@@ -78,6 +80,7 @@ export default function Hero(props) {
                 width="920"
                 height="900"
                 decoding="async"
+                fetchPriority="high"
               />
             </ImageContainerMobile>
           )}

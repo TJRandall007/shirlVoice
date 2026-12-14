@@ -3,7 +3,7 @@ module.exports = {
   siteMetadata: {
     title: `Shirlie Randall`,
     siteUrl: `https://shirlierandall.com`,
-    description: `Award-quality British female voiceover artist with 20+ years' experience. Currently the voice of Global's Smooth Radio Network. Clients include Disney, NHS & Sky.`,
+    description: `Award-winning British female voice-over artist with over 25 years’ experience in commercials, radio imaging, corporate narration and e-learning.`,
     author: `@shirlierandall`,
     email: `hello@shirlierandall.com`,
     telephone: `+447825248481`,
@@ -34,18 +34,18 @@ module.exports = {
       },
     },
     {
-      resolve: `gatsby-plugin-google-fonts`,
-      options: {
-        fonts: [`DM Serif Display\:400`, `Rubik\:400,500,600,900`],
-        display: "swap",
-      },
-    },
-    {
       resolve: `gatsby-plugin-styled-components`,
     },
     // this (optional) plugin enables Progressive Web App + Offline functionality
     // To learn more, visit: https://gatsby.dev/offline
     // `gatsby-plugin-offline`,
-    `gatsby-plugin-postcss`,
+    {
+      resolve: `gatsby-plugin-postcss`,
+      options: {
+        postCssPlugins: [
+          require("tailwindcss")(`${__dirname}/tailwind.config.js`),
+        ],
+      },
+    },
   ],
 };

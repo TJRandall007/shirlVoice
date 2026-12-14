@@ -1,0 +1,47 @@
+name: Notify IndexNow after production deployment
+
+on:
+  repository_dispatch:
+    types: [vercel.deployment.success]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event.client_payload.project.id == 'prj_MYnLEwac4iwTCgBnVsvUa29p9JVj' &&
+       github.event.client_payload.environment == 'production' &&
+       github.event.client_payload.git.ref == 'main' &&
+       contains(github.event.client_payload.alias, 'shirlierandall.com'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      DEPLOYMENT_SHA: ${{ github.event.client_payload.git.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .indexnow/last-submitted.json
+          key: indexnow-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-
+      - name: Submit changed URLs
+        run: |
+          mkdir -p .indexnow
+          node scripts/indexnow.mjs
+      - uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        if: hashFiles('.indexnow/last-submitted.json') != ''
+        with:
+          path: .indexnow/last-submitted.json
+          key: indexnow-${{ github.run_id }}-${{ github.run_attempt }}

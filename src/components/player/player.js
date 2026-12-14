@@ -19,7 +19,6 @@ export default function Player(props) {
   const audioRef = useRef();
   const seekRef = useRef();
 
-  const [interacted, setInteracted] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -37,40 +36,28 @@ export default function Player(props) {
 
     setTime(timeString(audio.currentTime));
 
-    if (audio.duration) {
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
       setPercent((audio.currentTime / audio.duration) * 100);
-
-      if (audio.currentTime >= audio.duration) setPlaying(false);
     }
   }
 
   function handleLoadData() {
-    setDuration(timeString(audioRef.current.duration));
+    const { duration: seconds } = audioRef.current;
+    if (Number.isFinite(seconds)) setDuration(timeString(seconds));
   }
 
-  function handlePlay() {}
-
-  function handlePause() {}
-
   function handleSeek(e) {
-    const per = e.nativeEvent.offsetX / seekRef.current.offsetWidth;
-
+    const { left, width } = seekRef.current.getBoundingClientRect();
+    const per = Math.max(0, Math.min(1, (e.clientX - left) / width));
     const audio = audioRef.current;
-
-    audio.currentTime = per * audio.duration;
-
+    if (Number.isFinite(audio.duration))
+      audio.currentTime = per * audio.duration;
     if (!playing) handleButtonPress();
   }
 
   function handleButtonPress() {
-    setInteracted(true);
-    setPlaying(!playing);
-
     const audio = audioRef.current;
-
-    const p = !playing;
-
-    if (p) audio.play();
+    if (audio.paused) audio.play().catch(() => setPlaying(false));
     else audio.pause();
   }
 
@@ -88,40 +75,13 @@ export default function Player(props) {
   }
 
   useEffect(() => {
-    if (!interacted) return;
-
-    playing && setPlayer(props.title);
-
-    const audio = audioRef.current;
-
-    if (!playing) audio.pause();
-  }, [playing]);
-
-  useEffect(() => {
-    if (player === null) return;
-
-    if (props.title !== player) setPlaying(false);
-  }, [player]);
+    if (player !== null && props.title !== player) audioRef.current.pause();
+  }, [player, props.title]);
 
   useEffect(() => {
     const audio = audioRef.current;
 
     audio.volume = 0.4;
-
-    audio.load();
-
-    audio.addEventListener("play", handlePlay);
-    audio.addEventListener("pause", handlePause);
-    audio.addEventListener("loadeddata", handleLoadData);
-    audio.addEventListener("timeupdate", handleTimeUpdate);
-
-    return () => {
-      audio.removeEventListener("play", handlePlay);
-      audio.removeEventListener("pause", handlePause);
-      audio.removeEventListener("loadeddata", handleLoadData);
-      audio.removeEventListener("timeupdate", handleTimeUpdate);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -168,7 +128,19 @@ export default function Player(props) {
         <Cover />
         <Background style={{ backgroundImage: `url("${props.image}")` }} />
       </PlayerContainer>
-      <audio src={props.src} preload="metadata" type="audio/mp3" ref={audioRef}>
+      <audio
+        src={props.src}
+        preload="none"
+        ref={audioRef}
+        onLoadedMetadata={handleLoadData}
+        onTimeUpdate={handleTimeUpdate}
+        onPlay={() => {
+          setPlayer(props.title);
+          setPlaying(true);
+        }}
+        onPause={() => setPlaying(false)}
+        onEnded={() => setPlaying(false)}
+      >
         Your browser does not support the
         <code>audio</code> element.
       </audio>

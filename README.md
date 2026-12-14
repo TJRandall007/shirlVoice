@@ -35,7 +35,9 @@ The canonical site URL is configured in `gatsby-config.js`. Static crawl files l
 - `robots.txt`
 - `sitemap.xml`
 
-When a public page is added, renamed, or removed, update `static/sitemap.xml` at the same time. After deployment, submit the sitemap in Google Search Console and Bing Webmaster Tools.
+When a public page is added, renamed, or removed, update `static/sitemap.xml` at the same time. Google and Bing already have the sitemap address and can fetch it again as it changes.
+
+The IndexNow GitHub Actions workflow follows successful production Git deployments from `main`. It verifies the live release and compares fingerprints of public pages with the last accepted submission. The first run establishes a baseline. If the cached state expires, the next run re-establishes it from the current sitemap. The IndexNow verification file is public by design. Check the Actions log or Bing Webmaster Tools for submission status. If the Vercel event is missed, run the workflow manually on the deployed `main` commit.
 
 ## Deployment checks
 

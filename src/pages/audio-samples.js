@@ -34,6 +34,16 @@ import JinglesImage from "../images/jingles.jpeg";
 import SingingImage from "../images/singing.jpeg";
 import IvrImage from "../images/ivr-on-hold-demo-artwork.jpg";
 
+const audioDemos = [
+  ["Commercial voice-over", CommercialAudio],
+  ["Radio imaging", ImagingAudio],
+  ["Narration and corporate", NarrationAudio],
+  ["TV and radio continuity", ContinuityAudio],
+  ["IVR, telephone prompts and on-hold", IvrAudio],
+  ["Jingles and vocals", JingleAudio],
+  ["Singing", SingingAudio],
+].map(([name, src]) => ({ name, src, encodingFormat: "audio/mpeg" }));
+
 const SectionPlayer = ({ title, img, src, resi, showreel }) => {
   if (resi > 0) {
     return (
@@ -51,7 +61,11 @@ const SectionPlayer = ({ title, img, src, resi, showreel }) => {
 
   return (
     <SectionGridPlayer>
-      <Player title={`${title} showreel`} src={src} image={img} />
+      <Player
+        title={`${title}${showreel ? " showreel" : ""}`}
+        src={src}
+        image={img}
+      />
     </SectionGridPlayer>
   );
 };
@@ -66,7 +80,9 @@ const SectionCopy = ({ title, left, children, download, resi }) => (
       <div className={left ? "lg:pr-32" : "lg:pr-12"}>{children}</div>
       <Action
         classes="demo-download mt-2 inline-block"
-        value={`Download ${title} demo (MP3)`}
+        value={`Download ${title} demo (${
+          download.includes(".wav") ? "WAV" : "MP3"
+        }${download.endsWith(".zip") ? " ZIP" : ""})`}
         to={download}
         download={true}
       />
@@ -102,7 +118,7 @@ export const Section = ({
   }, []);
 
   return (
-    <section>
+    <section id={title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}>
       <SectionGrid className="lg:py-16 md:flex">
         {resi === 0 && (
           <>
@@ -183,7 +199,11 @@ const Intro = () => (
     <p>
       From bright, engaging commercials to warm narration and authoritative
       corporate delivery, every performance is recorded with creativity,
-      professionalism and attention to detail.
+      professionalism and attention to detail. See the{" "}
+      <a className="underline" href="/studio">
+        broadcast studio and remote session options
+      </a>
+      .
     </p>
     <p>
       Need a particular style or a custom audition? Email Shirlie to discuss
@@ -199,6 +219,7 @@ const Showreels = ({ location }) => (
       <SEO
         title="British Female Voice-over Demos"
         pathname={location.pathname}
+        media={audioDemos}
         description="Listen to Shirlie Randall’s British female voice-over demos for commercials, radio imaging, corporate narration, continuity, jingles and singing."
       />
       <Lead title="Shirlie Randall — British Voice-over Demos" />

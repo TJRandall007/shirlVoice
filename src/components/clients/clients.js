@@ -34,17 +34,15 @@ const clients = [
   { name: "ASDA", fileName: Asda },
 ];
 
-function ClientInner({ name, fileName, i }) {
+function ClientInner({ name, fileName }) {
   return (
-    <ClientsBlock
-      style={{
-        backgroundImage: `url("${fileName}")`,
-      }}
-      role="img"
-      aria-label={`${name} client logo`}
-      className="flex items-center justify-center h-20 lg:h-32"
-    >
-      {name}
+    <ClientsBlock className="flex items-center justify-center h-20 lg:h-32">
+      <img
+        src={fileName}
+        alt={`${name} client logo`}
+        loading="lazy"
+        decoding="async"
+      />
     </ClientsBlock>
   );
 }
@@ -80,10 +78,10 @@ function Client({ name, fileName, i }) {
 
   return resi > 0 && !reduceMotion ? (
     <Parallax y={i % 2 ? [y, -y] : [-y, y]} styleOuter={{ flex: 1 }}>
-      <ClientInner name={name} fileName={fileName} i={i} />
+      <ClientInner name={name} fileName={fileName} />
     </Parallax>
   ) : (
-    <ClientInner name={name} fileName={fileName} i={i} />
+    <ClientInner name={name} fileName={fileName} />
   );
 }
 
@@ -124,10 +122,11 @@ const ClientSummary = styled.p`
 `;
 
 const ClientsBlock = styled.span`
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  overflow: hidden;
-  text-indent: -1000%;
   filter: saturate(1.15) contrast(1.08);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
 `;

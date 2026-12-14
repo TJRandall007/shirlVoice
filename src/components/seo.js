@@ -10,7 +10,7 @@ import PropTypes from "prop-types";
 import { Helmet } from "react-helmet";
 import { useStaticQuery, graphql } from "gatsby";
 
-function SEO({ description, lang, meta, noIndex, pathname, title }) {
+function SEO({ description, lang, media, meta, noIndex, pathname, title }) {
   const { site } = useStaticQuery(
     graphql`
       query {
@@ -31,18 +31,23 @@ function SEO({ description, lang, meta, noIndex, pathname, title }) {
 
   const metaDescription = description || site.siteMetadata.description;
   const defaultTitle = site.siteMetadata?.title;
-  const canonicalUrl = `${site.siteMetadata.siteUrl}${pathname}`;
-  const socialImageUrl = `${site.siteMetadata.siteUrl}${site.siteMetadata.socialImage}`;
+  const { siteUrl, socialImage } = site.siteMetadata;
+  const canonicalUrl = new URL(pathname.replace(/\/+$/, "") || "/", siteUrl)
+    .href;
+  const socialImageUrl = new URL(socialImage, siteUrl).href;
+  const personId = `${siteUrl}/#shirlie-randall`;
+  const serviceId = `${siteUrl}/#voice-over-service`;
+  const websiteId = `${siteUrl}/#website`;
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Person",
-        "@id": `${site.siteMetadata.siteUrl}/#shirlie-randall`,
+        "@id": personId,
         name: "Shirlie Randall",
         url: site.siteMetadata.siteUrl,
         image: socialImageUrl,
-        jobTitle: "British Voice-over Artist",
+        jobTitle: "British Female Voice-over Artist",
         email: site.siteMetadata.email,
         telephone: site.siteMetadata.telephone,
         address: {
@@ -56,6 +61,7 @@ function SEO({ description, lang, meta, noIndex, pathname, title }) {
           "https://www.linkedin.com/in/shirlie-randall-4b4a9565/",
           "https://www.youtube.com/channel/UCK-jWHW4pfzZSJXM6IbTQMw",
           "https://www.voiceovers.co.uk/shirlie.randall/",
+          "https://www.humanvoiceovers.co.uk/talent-shirlie-randall",
         ],
         knowsAbout: [
           "Commercial voice-over",
@@ -67,16 +73,51 @@ function SEO({ description, lang, meta, noIndex, pathname, title }) {
         ],
       },
       {
-        "@type": "ProfessionalService",
-        "@id": `${site.siteMetadata.siteUrl}/#voice-over-service`,
+        "@type": "Service",
+        "@id": serviceId,
         name: "Shirlie Randall Voice-over",
         url: site.siteMetadata.siteUrl,
-        image: socialImageUrl,
         description: site.siteMetadata.description,
-        email: site.siteMetadata.email,
-        telephone: site.siteMetadata.telephone,
+        serviceType: [
+          "Commercial voice-over",
+          "Radio imaging",
+          "Corporate narration",
+          "E-learning narration",
+          "IVR and on-hold voice-over",
+        ],
         areaServed: ["United Kingdom", "Worldwide"],
-        founder: { "@id": `${site.siteMetadata.siteUrl}/#shirlie-randall` },
+        provider: { "@id": personId },
+      },
+      {
+        "@type": "WebSite",
+        "@id": websiteId,
+        url: siteUrl,
+        name: defaultTitle,
+        publisher: { "@id": personId },
+        inLanguage: lang,
+      },
+      {
+        "@type":
+          pathname === "/about"
+            ? "AboutPage"
+            : media.length
+            ? "CollectionPage"
+            : "WebPage",
+        "@id": `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: title,
+        description: metaDescription,
+        isPartOf: { "@id": websiteId },
+        about: { "@id": pathname === "/about" ? personId : serviceId },
+        ...(media.length && {
+          hasPart: media.map(({ name, src, encodingFormat }) => ({
+            "@type": "AudioObject",
+            name,
+            contentUrl: new URL(src, siteUrl).href,
+            encodingFormat,
+            creator: { "@id": personId },
+          })),
+        }),
       },
     ],
   };
@@ -141,15 +182,18 @@ function SEO({ description, lang, meta, noIndex, pathname, title }) {
         ...(noIndex ? [{ name: `robots`, content: `noindex, nofollow` }] : []),
       ].concat(meta)}
     >
-      <script type="application/ld+json">
-        {JSON.stringify(structuredData)}
-      </script>
+      {!noIndex && (
+        <script type="application/ld+json">
+          {JSON.stringify(structuredData).replace(/</g, "\\u003c")}
+        </script>
+      )}
     </Helmet>
   );
 }
 
 SEO.defaultProps = {
-  lang: `en`,
+  lang: `en-GB`,
+  media: [],
   meta: [],
   description: ``,
   noIndex: false,
@@ -159,6 +203,7 @@ SEO.defaultProps = {
 SEO.propTypes = {
   description: PropTypes.string,
   lang: PropTypes.string,
+  media: PropTypes.arrayOf(PropTypes.object),
   meta: PropTypes.arrayOf(PropTypes.object),
   noIndex: PropTypes.bool,
   pathname: PropTypes.string,
