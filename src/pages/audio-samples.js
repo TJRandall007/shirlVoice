@@ -81,8 +81,8 @@ const SectionCopy = ({ title, left, children, download, resi }) => (
       <Action
         classes="demo-download mt-2 inline-block"
         value={`Download ${title} demo (${
-          download.includes(".wav") ? "WAV" : "MP3"
-        }${download.endsWith(".zip") ? " ZIP" : ""})`}
+          download.endsWith(".wav") ? "WAV" : "MP3"
+        })`}
         to={download}
         download={true}
       />
@@ -95,7 +95,6 @@ export const Section = ({
   img,
   src,
   left,
-  dl,
   showreel = true,
   children,
 }) => {
@@ -133,7 +132,7 @@ export const Section = ({
               title={title}
               left={true}
               children={children}
-              download={dl}
+              download={src}
               resi={resi}
             />
           </>
@@ -152,7 +151,7 @@ export const Section = ({
                 title={title}
                 left={left}
                 children={children}
-                download={dl}
+                download={src}
                 resi={resi}
               />
             )}
@@ -165,7 +164,7 @@ export const Section = ({
                 title={title}
                 left={left}
                 children={children}
-                download={dl}
+                download={src}
                 resi={resi}
               />
             )}
@@ -232,7 +231,6 @@ const Showreels = ({ location }) => (
             left={true}
             img={CommercialImage}
             src={CommercialAudio}
-            dl="https://shirlierandall.b-cdn.net/commercial.mp3.zip"
           >
             <p>
               Bright and upbeat, smooth and sophisticated, natural and warm, or
@@ -245,7 +243,6 @@ const Showreels = ({ location }) => (
             left={false}
             img={ImagingImage}
             src={ImagingAudio}
-            dl="https://shirlierandall.b-cdn.net/imaging.mp3.zip"
           >
             <p>
               The female imaging voice for Global’s Smooth Radio Network,
@@ -259,7 +256,6 @@ const Showreels = ({ location }) => (
             left={true}
             img={CorporateImage}
             src={NarrationAudio}
-            dl="https://shirlierandall.b-cdn.net/narration.mp3.zip"
           >
             <p>
               Warm and friendly or sincere and authoritative, Shirlie records
@@ -272,7 +268,6 @@ const Showreels = ({ location }) => (
             left={false}
             img={ContinuityImage}
             src={ContinuityAudio}
-            dl="https://shirlierandall.b-cdn.net/continuity.mp3.zip"
           >
             <p>
               A natural, warm delivery combined with improvisation and
@@ -285,7 +280,6 @@ const Showreels = ({ location }) => (
             left={true}
             img={IvrImage}
             src={IvrAudio}
-            dl={IvrAudio}
           >
             <p>
               Clear, friendly and consistent voice prompts help customers move
@@ -299,7 +293,6 @@ const Showreels = ({ location }) => (
             left={false}
             img={JinglesImage}
             src={JingleAudio}
-            dl="https://shirlierandall.b-cdn.net/jingle.mp3.zip"
           >
             <p>
               Professionally trained and highly versatile, Shirlie records
@@ -312,7 +305,6 @@ const Showreels = ({ location }) => (
             left={true}
             img={SingingImage}
             src={SingingAudio}
-            dl="https://shirlierandall.b-cdn.net/singing.mp3.zip"
           >
             <p>
               Classically trained from the age of nine, Shirlie featured on

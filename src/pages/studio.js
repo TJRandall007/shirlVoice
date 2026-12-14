@@ -106,7 +106,6 @@ const Studio = ({ location }) => (
             left={true}
             img={StudioImage}
             src={RadioAudio}
-            dl="https://shirlierandall.b-cdn.net/radio.wav.zip"
             showreel={false}
           >
             <p>
