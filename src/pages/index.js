@@ -10,7 +10,10 @@ import Intro from "../components/intro/intro";
 import Clients from "../components/clients/clients";
 import { Banner } from "../components/roadblock/banner";
 import { Contact } from "../components/roadblock/contact";
-import { type } from "../theme";
+import { ContainerDefault } from "../components/container/container";
+import { SectionTitle } from "../components/type/heading";
+import { accent, background, type } from "../theme";
+import { services } from "../services";
 
 export default function IndexPage(props) {
   return (
@@ -32,6 +35,18 @@ export default function IndexPage(props) {
           </Link>{" "}
           · Trusted by Disney, Sky, NHS, Unilever and leading brands worldwide
         </TrustLine>
+        <HomeServices>
+          <ContainerDefault>
+            <SectionTitle text="Voice-over services" />
+            <ul>
+              {services.map(({ to, label }) => (
+                <li key={to}>
+                  <Link to={to}>{label}</Link>
+                </li>
+              ))}
+            </ul>
+          </ContainerDefault>
+        </HomeServices>
         <Intro />
         <Clients />
         <Banner
@@ -44,6 +59,43 @@ export default function IndexPage(props) {
     </Layout>
   );
 }
+
+const HomeServices = styled.section`
+  padding: 1.75rem 0;
+  background: ${background.light};
+
+  h2 {
+    font-size: 1.65rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+  }
+
+  a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid ${accent};
+    border-radius: 1.5rem;
+    background: white;
+    color: ${type.default};
+    text-align: center;
+    font-weight: 500;
+
+    &:hover,
+    &:focus-visible {
+      background: ${accent};
+      text-decoration: underline;
+    }
+  }
+`;
 
 const TrustLine = styled.p`
   background: #f7c0c4;

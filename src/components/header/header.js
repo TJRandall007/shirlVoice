@@ -1,11 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { Link as A } from "gatsby";
 import styled from "styled-components";
 
 import { ContainerDefault } from "../container/container";
 import { accent, background, type } from "../../theme";
-
-import LogoImg from "../../images/SV.png";
+import { services } from "../../services";
 
 function Close() {
   return (
@@ -58,60 +57,138 @@ function Link(props) {
   );
 }
 
+function ServicesMenu({ path, mobile = false, onNavigate }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const container = useRef(null);
+  const button = useRef(null);
+  const active = services.some(({ to }) => to === path);
+
+  useEffect(() => {
+    if (!open) return;
+
+    function handleOutsidePress(event) {
+      if (!container.current?.contains(event.target)) setOpen(false);
+    }
+
+    document.addEventListener("pointerdown", handleOutsidePress);
+    return () =>
+      document.removeEventListener("pointerdown", handleOutsidePress);
+  }, [open]);
+
+  return (
+    <ServicesItem
+      ref={container}
+      className={mobile ? "mobile" : ""}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          event.stopPropagation();
+          setOpen(false);
+          button.current?.focus();
+        }
+      }}
+    >
+      <ServicesButton
+        type="button"
+        ref={button}
+        aria-expanded={open}
+        aria-controls={id}
+        className={active ? "active" : ""}
+        onClick={() => setOpen(!open)}
+      >
+        Services <Chevron aria-hidden="true" />
+      </ServicesButton>
+      <ServicesList id={id} hidden={!open}>
+        {services.map(({ to, label }) => (
+          <li key={to}>
+            <A
+              to={to}
+              aria-current={path === to ? "page" : undefined}
+              onClick={(event) => {
+                if (
+                  event.button !== 0 ||
+                  event.metaKey ||
+                  event.ctrlKey ||
+                  event.shiftKey ||
+                  event.altKey
+                )
+                  return;
+                setOpen(false);
+                onNavigate?.();
+              }}
+            >
+              {label}
+            </A>
+          </li>
+        ))}
+      </ServicesList>
+    </ServicesItem>
+  );
+}
+
 function NavigationMobileComponent({ path }) {
   const [open, setOpen] = useState(false);
+  const opener = useRef(null);
+  const closeButton = useRef(null);
+  const id = useId();
 
-  function handleMenuToggle() {
-    setOpen(!open);
+  useEffect(() => {
+    if (open) closeButton.current?.focus();
+  }, [open]);
+
+  function closeMenu() {
+    setOpen(false);
+    opener.current?.focus();
   }
 
   return (
     <>
       <button
         type="button"
+        ref={opener}
         aria-label="Open navigation menu"
         aria-expanded={open}
+        aria-controls={id}
         className={`${
           open ? "text-pink-300" : "text-black-600"
         } absolute top-4 right-4 active:bg-none focus:outline-none z-10`}
-        onClick={handleMenuToggle}
+        onClick={() => setOpen(true)}
       >
         <Hamburger />
       </button>
 
-      {open && (
-        <div
-          style={{ backgroundColor: accent }}
-          className="absolute left-0 right-0 pr-14 bg-pink-100 z-20"
+      <MobilePanel
+        id={id}
+        hidden={!open}
+        className="absolute left-0 right-0 pr-14 bg-pink-100 z-20"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") closeMenu();
+        }}
+      >
+        <button
+          type="button"
+          ref={closeButton}
+          aria-label="Close navigation menu"
+          className="absolute top-4 right-4 active:bg-none focus:outline-none z-10"
+          onClick={closeMenu}
         >
-          <button
-            type="button"
-            aria-label="Close navigation menu"
-            className="absolute top-4 right-4 active:bg-none focus:outline-none z-10"
-            onClick={handleMenuToggle}
-          >
-            <Close />
-          </button>
-          <Navigation>
-            <Links className="pt-4 pb-8">
-              <LinkMobile to="/" value="Home" path={path} />
-              <LinkMobile
-                to="/audio-samples"
-                value="Audio Samples"
-                path={path}
-              />
-              <LinkMobile
-                to="/video-samples"
-                value="Video Samples"
-                path={path}
-              />
-              <LinkMobile to="/studio" value="Studio" path={path} />
-              <LinkMobile to="/about" value="About" path={path} />
-              <LinkMobile to="/contact" value="Contact" path={path} />
-            </Links>
-          </Navigation>
-        </div>
-      )}
+          <Close />
+        </button>
+        <Navigation>
+          <Links className="pt-4 pb-8">
+            <LinkMobile to="/" value="Home" path={path} />
+            {open && <ServicesMenu path={path} mobile onNavigate={closeMenu} />}
+            <LinkMobile to="/audio-samples" value="Audio Samples" path={path} />
+            <LinkMobile to="/video-samples" value="Video Samples" path={path} />
+            <LinkMobile to="/studio" value="Studio" path={path} />
+            <LinkMobile to="/about" value="About" path={path} />
+            <LinkMobile to="/contact" value="Contact" path={path} />
+          </Links>
+        </Navigation>
+      </MobilePanel>
     </>
   );
 }
@@ -121,6 +198,7 @@ function NavigationComponent({ path }) {
     <Navigation className="text-right">
       <Links>
         <Link to="/" value="Home" path={path} />
+        <ServicesMenu path={path} />
         <Link to="/audio-samples" value="Audio Samples" path={path} />
         <Link to="/video-samples" value="Video Samples" path={path} />
         <Link to="/studio" value="Studio" path={path} />
@@ -132,32 +210,10 @@ function NavigationComponent({ path }) {
 }
 
 export default function Header({ abs, path }) {
-  const [resi, setResi] = useState(3);
-
-  function handleResize() {
-    const w = document.documentElement.clientWidth;
-
-    const size = w > 768 ? 2 : w > 640 ? 1 : 0;
-
-    setResi(size);
-  }
-
-  useEffect(() => {
-    handleResize();
-
-    window.addEventListener("resize", handleResize);
-
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
   return (
     <HeaderContainer className={abs ? "floating" : ""}>
       <ContainerDefault>
-        <Brand
-          style={{ width: resi > 0 ? "70px" : "50px" }}
-          href="/"
-          title="Go to homepage"
-        >
+        <Brand href="/" title="Go to homepage">
           <svg
             version="1.1"
             id="Layer_1"
@@ -177,11 +233,12 @@ export default function Header({ abs, path }) {
           </svg>
         </Brand>
 
-        {resi > 0 ? (
-          <NavigationComponent path={path} />
-        ) : (
-          <NavigationMobileComponent path={path} />
-        )}
+        <DesktopNav>
+          <NavigationComponent key={path} path={path} />
+        </DesktopNav>
+        <MobileNav>
+          <NavigationMobileComponent key={path} path={path} />
+        </MobileNav>
       </ContainerDefault>
     </HeaderContainer>
   );
@@ -206,6 +263,11 @@ const HeaderContainer = styled.header`
 const Brand = styled.a`
   margin-top: 20px;
   float: left;
+  width: 70px;
+
+  @media (max-width: 640px) {
+    width: 50px;
+  }
 
   svg {
     fill: ${type.default};
@@ -220,6 +282,118 @@ const Navigation = styled.nav`
 `;
 
 const Links = styled.ul``;
+
+const DesktopNav = styled.div`
+  @media (max-width: 899px) {
+    display: none;
+  }
+`;
+
+const MobileNav = styled.div`
+  @media (min-width: 900px) {
+    display: none;
+  }
+
+  button:focus-visible {
+    outline: 2px solid ${type.default};
+    outline-offset: 2px;
+  }
+`;
+
+const MobilePanel = styled.div`
+  max-height: 100vh;
+  overflow-y: auto;
+  background: ${accent};
+`;
+
+const ServicesItem = styled.li`
+  display: inline-block;
+  position: relative;
+  margin-left: 0.75rem;
+
+  &.mobile {
+    display: block;
+    margin-left: 0.75rem;
+    line-height: 40px;
+  }
+`;
+
+const ServicesButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem;
+  color: ${type.default};
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+
+  &.active,
+  &:hover {
+    box-shadow: 0 3px 0 ${accent};
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${type.default};
+    outline-offset: 2px;
+  }
+
+  .mobile & {
+    min-height: 40px;
+    box-shadow: none;
+  }
+`;
+
+const Chevron = styled.span`
+  width: 0.45em;
+  height: 0.45em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-0.12em) rotate(45deg);
+
+  button[aria-expanded="true"] & {
+    transform: translateY(0.08em) rotate(225deg);
+  }
+`;
+
+const ServicesList = styled.ul`
+  position: absolute;
+  z-index: 1;
+  top: calc(50% + 1.25rem);
+  left: 0;
+  width: max-content;
+  min-width: 15rem;
+  max-width: 22rem;
+  padding: 0.35rem;
+  line-height: 1.35;
+  text-align: left;
+  background: white;
+  border: 1px solid ${accent};
+  border-radius: 0.65rem;
+  box-shadow: 0 6px 18px rgba(34, 40, 63, 0.15);
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 0.65rem;
+    border-radius: 0.35rem;
+
+    &:hover,
+    &:focus-visible,
+    &[aria-current="page"] {
+      background: ${background.light};
+      text-decoration: underline;
+    }
+  }
+
+  .mobile & {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    box-shadow: none;
+  }
+`;
 
 const LinkOuter = styled.li`
   a:hover {
