@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "gatsby";
 import { RecoilRoot } from "recoil";
 import styled from "styled-components";
 import { Parallax } from "react-scroll-parallax";
@@ -300,6 +301,12 @@ const Showreels = ({ location }) => (
               Warm and friendly or sincere and authoritative, Shirlie records
               clear, engaging narration for corporate films, documentaries,
               e-learning and audiobooks.
+            </p>
+            <p>
+              <Link className="underline" to="/corporate-narration">
+                Explore corporate narration and e-learning voice-over
+              </Link>
+              .
             </p>
           </Section>
           <Section

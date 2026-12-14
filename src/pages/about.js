@@ -158,9 +158,12 @@ const About = ({ location }) => {
             </p>
             <p>
               My work spans <a href="/commercial-voice-over">commercials</a>,
-              radio imaging, sponsorship and promotions, corporate narration,
-              e-learning, continuity, IVR and on-hold messaging, in-store radio,
-              retail announcements, jingles and singing.
+              radio imaging, sponsorship and promotions,{" "}
+              <a href="/corporate-narration">
+                corporate narration and e-learning
+              </a>
+              , continuity, IVR and on-hold messaging, in-store radio, retail
+              announcements, jingles and singing.
             </p>
             <FloatImage1 resi={resi} />
 
