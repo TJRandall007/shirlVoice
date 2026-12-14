@@ -264,6 +264,12 @@ const Showreels = ({ location }) => (
               cool and contemporary—Shirlie delivers versatile commercial
               voice-overs tailored to your brand, audience and campaign.
             </p>
+            <p>
+              <a className="underline" href="/commercial-voice-over">
+                Explore Shirlie’s commercial voice-over services
+              </a>
+              .
+            </p>
           </Section>
           <Section
             title="Radio imaging"

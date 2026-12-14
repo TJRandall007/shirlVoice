@@ -20,6 +20,15 @@ import { accent } from "../theme";
 
 const ActiveVideo = createContext();
 
+export function VideoPlaybackProvider({ children }) {
+  const [activeId, setActiveId] = useState(null);
+  return (
+    <ActiveVideo.Provider value={{ activeId, setActiveId }}>
+      {children}
+    </ActiveVideo.Provider>
+  );
+}
+
 const VideoPlayer = ({ id, title }) => {
   const { activeId, setActiveId } = useContext(ActiveVideo);
   const isActive = activeId === id;
@@ -80,11 +89,26 @@ const VideoPlayer = ({ id, title }) => {
   );
 };
 
-const VideoGroup = ({ id, title }) => (
+export const VideoGroup = ({ id, title }) => (
   <div>
     <SectionMiniTitle text={title} />
     <VideoPlayer id={id} title={title} />
   </div>
+);
+
+export const YouTubePrivacyNotice = () => (
+  <p id="youtube-privacy">
+    Playing a video here loads YouTube, which may use cookies or similar
+    technologies and receive information about your visit. Choose a play button
+    to allow this for that video. See{" "}
+    <a
+      className="underline"
+      href="https://policies.google.com/privacy?hl=en-GB"
+    >
+      Google’s privacy policy
+    </a>
+    .
+  </p>
 );
 
 const Intro = () => (
@@ -108,25 +132,13 @@ const Intro = () => (
       .
     </p>
     <ContactActions compact />
-    <p id="youtube-privacy">
-      Playing a video here loads YouTube, which may use cookies or similar
-      technologies and receive information about your visit. Choose a play
-      button to allow this for that video. See{" "}
-      <a
-        className="underline"
-        href="https://policies.google.com/privacy?hl=en-GB"
-      >
-        Google’s privacy policy
-      </a>
-      .
-    </p>
+    <YouTubePrivacyNotice />
   </ShowreelsIntro>
 );
 
 const Showreels = ({ location }) => {
-  const [activeId, setActiveId] = useState(null);
   return (
-    <ActiveVideo.Provider value={{ activeId, setActiveId }}>
+    <VideoPlaybackProvider>
       <Layout location={location}>
         <SEO
           title="Voice-over Video Portfolio"
@@ -185,7 +197,7 @@ const Showreels = ({ location }) => {
           <Contact />
         </ShowreelsContainer>
       </Layout>
-    </ActiveVideo.Provider>
+    </VideoPlaybackProvider>
   );
 };
 
