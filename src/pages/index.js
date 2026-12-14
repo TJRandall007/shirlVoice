@@ -1,6 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 import { RecoilRoot } from "recoil";
+import { Link } from "gatsby";
 import Layout from "../components/layout/layout";
 import SEO from "../components/seo";
 
@@ -26,8 +27,10 @@ export default function IndexPage(props) {
           supporting="Warm, versatile and broadcast-ready, with over 25 years’ experience."
         />
         <TrustLine className="text-center">
-          Female imaging voice for Global’s Smooth Radio Network · Trusted by
-          Disney, Sky, NHS, Unilever and leading brands worldwide
+          <Link to="/radio-imaging">
+            Female imaging voice for Global’s Smooth Radio Network
+          </Link>{" "}
+          · Trusted by Disney, Sky, NHS, Unilever and leading brands worldwide
         </TrustLine>
         <Intro />
         <Clients />
@@ -51,4 +54,9 @@ const TrustLine = styled.p`
   padding: 0.85rem 1rem;
   position: relative;
   z-index: 5;
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
 `;

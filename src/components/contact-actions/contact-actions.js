@@ -7,7 +7,7 @@ const email = "hello@shirlierandall.com";
 const phoneDisplay = "+44 (0) 7825 248481";
 const phoneHref = "+447825248481";
 
-export default function ContactActions({ compact = false }) {
+export default function ContactActions({ compact = false, quotationSubject }) {
   const [copied, setCopied] = useState(false);
 
   const copyEmail = async () => {
@@ -30,6 +30,15 @@ export default function ContactActions({ compact = false }) {
           {copied ? "Email copied" : "Copy email address"}
         </ButtonAsButton>
         <Button href={`tel:${phoneHref}`}>Call {phoneDisplay}</Button>
+        {quotationSubject && (
+          <Button
+            href={`mailto:${email}?subject=${encodeURIComponent(
+              quotationSubject
+            )}`}
+          >
+            Request a quote
+          </Button>
+        )}
       </Buttons>
       <Email href={`mailto:${email}?subject=Voice-over%20enquiry`}>
         {email}

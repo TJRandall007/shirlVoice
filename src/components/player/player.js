@@ -20,8 +20,14 @@ export default function Player(props) {
   const seekRef = useRef();
 
   const [playing, setPlaying] = useState(false);
-  const [time, setTime] = useState(0);
-  const [duration, setDuration] = useState(0);
+  const [time, setTime] = useState(
+    Number.isFinite(props.durationSeconds) ? "00:00" : 0
+  );
+  const [duration, setDuration] = useState(() =>
+    Number.isFinite(props.durationSeconds)
+      ? timeString(props.durationSeconds)
+      : 0
+  );
   const [percent, setPercent] = useState(0);
   const [volumes, setVolumnes] = useState(defaultVolumes);
 

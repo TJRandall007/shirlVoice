@@ -187,7 +187,8 @@ const About = ({ location }) => {
               I’m the female imaging voice for Global’s Smooth Radio Network and
               have voiced sponsorships, promotions and imaging for more than 25
               UK radio stations, including Virgin Radio, KMFM, The Wireless
-              Group and UKRD.
+              Group and UKRD. Hear my work on the{" "}
+              <a href="/radio-imaging">radio imaging voice-over page</a>.
             </p>
 
             <Sub>Studio and remote sessions</Sub>

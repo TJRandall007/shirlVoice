@@ -10,7 +10,16 @@ import PropTypes from "prop-types";
 import { Helmet } from "react-helmet";
 import { useStaticQuery, graphql } from "gatsby";
 
-function SEO({ description, lang, media, meta, noIndex, pathname, title }) {
+function SEO({
+  description,
+  lang,
+  media,
+  meta,
+  noIndex,
+  pathname,
+  serviceName,
+  title,
+}) {
   const { site } = useStaticQuery(
     graphql`
       query {
@@ -38,6 +47,7 @@ function SEO({ description, lang, media, meta, noIndex, pathname, title }) {
   const personId = `${siteUrl}/#shirlie-randall`;
   const serviceId = `${siteUrl}/#voice-over-service`;
   const websiteId = `${siteUrl}/#website`;
+  const pageServiceId = serviceName ? `${canonicalUrl}#service` : serviceId;
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,11 +106,25 @@ function SEO({ description, lang, media, meta, noIndex, pathname, title }) {
         publisher: { "@id": personId },
         inLanguage: lang,
       },
+      ...(serviceName
+        ? [
+            {
+              "@type": "Service",
+              "@id": pageServiceId,
+              name: serviceName,
+              serviceType: serviceName,
+              url: canonicalUrl,
+              description: metaDescription,
+              areaServed: { "@type": "Country", name: "United Kingdom" },
+              provider: { "@id": personId },
+            },
+          ]
+        : []),
       {
         "@type":
           pathname === "/about"
             ? "AboutPage"
-            : media.length
+            : media.length && !serviceName
             ? "CollectionPage"
             : "WebPage",
         "@id": `${canonicalUrl}#webpage`,
@@ -108,7 +132,7 @@ function SEO({ description, lang, media, meta, noIndex, pathname, title }) {
         name: title,
         description: metaDescription,
         isPartOf: { "@id": websiteId },
-        about: { "@id": pathname === "/about" ? personId : serviceId },
+        about: { "@id": pathname === "/about" ? personId : pageServiceId },
         ...(media.length && {
           hasPart: media.map(({ name, src, encodingFormat }) => ({
             "@type": "AudioObject",
@@ -207,6 +231,7 @@ SEO.propTypes = {
   meta: PropTypes.arrayOf(PropTypes.object),
   noIndex: PropTypes.bool,
   pathname: PropTypes.string,
+  serviceName: PropTypes.string,
   title: PropTypes.string.isRequired,
 };
 

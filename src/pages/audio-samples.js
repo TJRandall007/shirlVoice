@@ -44,7 +44,14 @@ const audioDemos = [
   ["Singing", SingingAudio],
 ].map(([name, src]) => ({ name, src, encodingFormat: "audio/mpeg" }));
 
-const SectionPlayer = ({ title, img, src, resi, showreel }) => {
+const SectionPlayer = ({
+  title,
+  img,
+  src,
+  resi,
+  showreel,
+  durationSeconds,
+}) => {
   if (resi > 0) {
     return (
       <Parallax y={[40, -40]} styleOuter={{ flex: 1 }}>
@@ -53,6 +60,7 @@ const SectionPlayer = ({ title, img, src, resi, showreel }) => {
             title={`${title}${showreel ? " showreel" : ""}`}
             src={src}
             image={img}
+            durationSeconds={durationSeconds}
           />
         </SectionGridPlayer>
       </Parallax>
@@ -65,12 +73,20 @@ const SectionPlayer = ({ title, img, src, resi, showreel }) => {
         title={`${title}${showreel ? " showreel" : ""}`}
         src={src}
         image={img}
+        durationSeconds={durationSeconds}
       />
     </SectionGridPlayer>
   );
 };
 
-const SectionCopy = ({ title, left, children, download, resi }) => (
+const SectionCopy = ({
+  title,
+  left,
+  children,
+  download,
+  resi,
+  downloadLabel,
+}) => (
   <SectionGridCopy
     style={{ flex: resi === 1 ? 1 : 2 }}
     className="flex align-center"
@@ -80,9 +96,12 @@ const SectionCopy = ({ title, left, children, download, resi }) => (
       <div className={left ? "lg:pr-32" : "lg:pr-12"}>{children}</div>
       <Action
         classes="demo-download mt-2 inline-block"
-        value={`Download ${title} demo (${
-          download.endsWith(".wav") ? "WAV" : "MP3"
-        })`}
+        value={
+          downloadLabel ??
+          `Download ${title} demo (${
+            download.endsWith(".wav") ? "WAV" : "MP3"
+          })`
+        }
         to={download}
         download={true}
       />
@@ -96,6 +115,8 @@ export const Section = ({
   src,
   left,
   showreel = true,
+  durationSeconds,
+  downloadLabel,
   children,
 }) => {
   const [resi, setResi] = useState(3);
@@ -127,12 +148,14 @@ export const Section = ({
               src={src}
               resi={resi}
               showreel={showreel}
+              durationSeconds={durationSeconds}
             />
             <SectionCopy
               title={title}
               left={true}
               children={children}
               download={src}
+              downloadLabel={downloadLabel}
               resi={resi}
             />
           </>
@@ -145,6 +168,7 @@ export const Section = ({
               src={src}
               resi={resi}
               showreel={showreel}
+              durationSeconds={durationSeconds}
             />
             {resi > 0 && (
               <SectionCopy
@@ -152,6 +176,7 @@ export const Section = ({
                 left={left}
                 children={children}
                 download={src}
+                downloadLabel={downloadLabel}
                 resi={resi}
               />
             )}
@@ -165,6 +190,7 @@ export const Section = ({
                 left={left}
                 children={children}
                 download={src}
+                downloadLabel={downloadLabel}
                 resi={resi}
               />
             )}
@@ -174,6 +200,7 @@ export const Section = ({
               src={src}
               resi={resi}
               showreel={showreel}
+              durationSeconds={durationSeconds}
             />
           </>
         )}
@@ -249,6 +276,12 @@ const Showreels = ({ location }) => (
               Shirlie brings pace, personality and polish to radio imaging,
               sponsorship and promotions. Previous stations include Virgin
               Radio, KMFM, The Wireless Group and UKRD.
+            </p>
+            <p>
+              <a className="underline" href="/radio-imaging">
+                Explore Shirlie’s radio imaging services
+              </a>
+              .
             </p>
           </Section>
           <Section
