@@ -333,6 +333,12 @@ const Showreels = ({ location }) => (
               Shirlie records professional IVR, call-routing prompts, voicemail
               greetings and on-hold messages tailored to your organisation.
             </p>
+            <p>
+              <Link className="underline" to="/ivr-telephone-on-hold">
+                Explore IVR, telephone and on-hold voice-over
+              </Link>
+              .
+            </p>
           </Section>
           <Section
             title="Jingles and vocals"

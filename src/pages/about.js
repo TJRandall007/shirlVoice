@@ -162,8 +162,9 @@ const About = ({ location }) => {
               <a href="/corporate-narration">
                 corporate narration and e-learning
               </a>
-              , continuity, IVR and on-hold messaging, in-store radio, retail
-              announcements, jingles and singing.
+              , continuity,{" "}
+              <a href="/ivr-telephone-on-hold">IVR and on-hold messaging</a>,
+              in-store radio, retail announcements, jingles and singing.
             </p>
             <FloatImage1 resi={resi} />
 
