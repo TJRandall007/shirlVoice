@@ -15,6 +15,10 @@ import Player from "../components/player/player";
 import { SectionMinorTitle } from "../components/type/heading";
 import ContactActions from "../components/contact-actions/contact-actions";
 import {
+  inStoreRadioShowreel,
+  inStoreRadioAudioObject,
+} from "../in-store-radio-showreel";
+import {
   smoothRadioShowreel,
   smoothRadioAudioObject,
 } from "../smooth-radio-showreel";
@@ -219,8 +223,8 @@ const Intro = () => (
   <ShowreelsIntro className="m-auto lg:w-8/12 lg:text-lg">
     <p>
       Listen to Shirlie Randall’s professional British female voice-over demos,
-      including commercials, radio imaging, sponsorship and promotions,
-      narration, continuity, jingles and singing.
+      including commercials, in-store radio, station imaging, sponsorship and
+      promotions, narration, continuity, jingles and singing.
     </p>
     <p>
       With over 25 years’ experience, Shirlie has voiced imaging, sponsorship
@@ -250,8 +254,8 @@ const Showreels = ({ location }) => (
       <SEO
         title="British Female Voice-over Demos"
         pathname={location.pathname}
-        media={[...audioDemos, smoothRadioAudioObject]}
-        description="Listen to Shirlie Randall’s British female voice-over demos for commercials, radio imaging, radio sponsorship and promotions, narration and continuity."
+        media={[...audioDemos, smoothRadioAudioObject, inStoreRadioAudioObject]}
+        description="Hear Shirlie Randall’s British female voice-over demos for commercials, in-store radio, station imaging, sponsorship and promotions, narration and continuity."
       />
       <Lead title="Shirlie Randall — British Voice-over Demos" />
       <ShowreelsContainer className="pt-8 lg:py-16">
@@ -273,6 +277,16 @@ const Showreels = ({ location }) => (
               <a className="underline" href="/commercial-voice-over">
                 Explore Shirlie’s commercial voice-over services
               </a>
+              .
+            </p>
+          </Section>
+          <Section left={false} {...inStoreRadioShowreel}>
+            <p>
+              Hear Shirlie’s retail reads for supermarket promotions, special
+              offers and customer announcements.{" "}
+              <Link className="underline" to="/in-store-radio">
+                Explore in-store radio and retail voice-over
+              </Link>
               .
             </p>
           </Section>

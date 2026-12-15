@@ -171,7 +171,8 @@ const PlayerContainer = styled.div`
   position: relative;
   padding: 20px;
   @media (max-width: 640px) {
-    #smooth-radio-sponsorship-promotions-showreel & {
+    #smooth-radio-sponsorship-promotions-showreel &,
+    #in-store-radio-retail-showreel & {
       padding-bottom: 80px;
     }
   }
@@ -224,7 +225,8 @@ const PlayerTitle = styled.h3`
   line-height: 1.2em;
   padding-right: 50%;
   @media (max-width: 640px) {
-    #smooth-radio-sponsorship-promotions-showreel & {
+    #smooth-radio-sponsorship-promotions-showreel &,
+    #in-store-radio-retail-showreel & {
       padding-right: 0;
     }
   }

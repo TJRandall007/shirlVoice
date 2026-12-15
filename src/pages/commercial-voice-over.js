@@ -142,7 +142,10 @@ export default function CommercialVoiceOver({ location }) {
           <p className="text-center">
             You can also hear my{" "}
             <Link to="/radio-imaging">radio imaging showreel</Link> or explore
-            my <Link to="/audio-samples">other voice-over demos</Link>.
+            my <Link to="/audio-samples">other voice-over demos</Link>. If your
+            campaign is for shoppers, hear my{" "}
+            <Link to="/in-store-radio">in-store radio and retail showreel</Link>
+            .
           </p>
         </Copy>
       </ContainerDefault>
