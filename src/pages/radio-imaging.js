@@ -29,7 +29,7 @@ export default function RadioImaging({ location }) {
       <SEO
         title="Radio Imaging Voice-over"
         pathname="/radio-imaging"
-        description="Shirlie Randall is the female imaging voice for Global’s Smooth Radio Network, with credits across 25+ UK radio stations. Hear her showreel and request a quote."
+        description="British voice-over artist Shirlie Randall records station imaging, with wider radio credits across 25+ UK stations. Hear her imaging showreel and request a quote."
         serviceName="Radio imaging voice-over"
         media={samples}
       />
@@ -37,10 +37,10 @@ export default function RadioImaging({ location }) {
       <ContainerDefault>
         <Copy className="m-auto pt-8 lg:w-8/12 lg:text-lg">
           <p>
-            I’m Shirlie Randall, the female imaging voice for Global’s Smooth
-            Radio Network. I’ve voiced imaging, sponsorships and promotions for
-            more than 25 UK radio stations, including work for Virgin Radio,
-            KMFM, The Wireless Group and UKRD.
+            I’m Shirlie Randall, a British voice-over artist. My radio work
+            spans imaging, sponsorship and promotions for more than 25 UK
+            stations, including work for Virgin Radio, KMFM, The Wireless Group
+            and UKRD.
           </p>
           <p>
             With over 25 years’ voice-over experience, I bring pace, personality
@@ -110,7 +110,12 @@ export default function RadioImaging({ location }) {
             quotationSubject="Radio imaging quotation enquiry"
           />
           <p className="text-center">
-            Hear more in the{" "}
+            For programme trails and sponsor credits, hear my Smooth Radio reel
+            on the{" "}
+            <Link to="/radio-sponsorship-promotions">
+              radio sponsorship and promotions page
+            </Link>
+            . You can also explore the{" "}
             <Link to="/audio-samples">voice-over demo library</Link>.
           </p>
         </Copy>

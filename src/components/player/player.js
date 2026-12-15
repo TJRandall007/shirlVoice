@@ -49,7 +49,12 @@ export default function Player(props) {
 
   function handleLoadData() {
     const { duration: seconds } = audioRef.current;
-    if (Number.isFinite(seconds)) setDuration(timeString(seconds));
+    const listedDuration = props.durationSeconds;
+    if (!Number.isFinite(seconds)) return;
+    const matchesListedDuration =
+      Number.isFinite(listedDuration) &&
+      Math.abs(seconds - listedDuration) < 0.5;
+    setDuration(timeString(matchesListedDuration ? listedDuration : seconds));
   }
 
   function handleSeek(e) {
@@ -145,7 +150,10 @@ export default function Player(props) {
           setPlaying(true);
         }}
         onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
+        onEnded={() => {
+          setPlaying(false);
+          if (typeof duration === "string") setTime(duration);
+        }}
       >
         Your browser does not support the
         <code>audio</code> element.
@@ -162,6 +170,11 @@ const PlayerContainer = styled.div`
 
   position: relative;
   padding: 20px;
+  @media (max-width: 640px) {
+    #smooth-radio-sponsorship-promotions-showreel & {
+      padding-bottom: 80px;
+    }
+  }
   border-radius: 12px;
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.15), 0 10px 10px rgba(0, 0, 0, 0.12);
 
@@ -210,6 +223,11 @@ const PlayerTitle = styled.h3`
   font-size: 28px;
   line-height: 1.2em;
   padding-right: 50%;
+  @media (max-width: 640px) {
+    #smooth-radio-sponsorship-promotions-showreel & {
+      padding-right: 0;
+    }
+  }
   position: relative;
   z-index: 10;
 `;

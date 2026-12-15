@@ -76,6 +76,7 @@ function SEO({
         knowsAbout: [
           "Commercial voice-over",
           "Radio imaging",
+          "Radio sponsorship and on-air promotions",
           "Corporate narration",
           "E-learning narration",
           "IVR and on-hold messaging",
@@ -91,6 +92,7 @@ function SEO({
         serviceType: [
           "Commercial voice-over",
           "Radio imaging",
+          "Radio sponsorship and on-air promotions",
           "Corporate narration",
           "E-learning narration",
           "IVR and on-hold voice-over",
@@ -134,11 +136,12 @@ function SEO({
         isPartOf: { "@id": websiteId },
         about: { "@id": pathname === "/about" ? personId : pageServiceId },
         ...(media.length && {
-          hasPart: media.map(({ name, src, encodingFormat }) => ({
+          hasPart: media.map(({ name, src, encodingFormat, duration }) => ({
             "@type": "AudioObject",
             name,
             contentUrl: new URL(src, siteUrl).href,
             encodingFormat,
+            duration,
             creator: { "@id": personId },
           })),
         }),

@@ -7,7 +7,11 @@ const email = "hello@shirlierandall.com";
 const phoneDisplay = "+44 (0) 7825 248481";
 const phoneHref = "+447825248481";
 
-export default function ContactActions({ compact = false, quotationSubject }) {
+export default function ContactActions({
+  compact = false,
+  quotationSubject,
+  auditionSubject,
+}) {
   const [copied, setCopied] = useState(false);
 
   const copyEmail = async () => {
@@ -37,6 +41,15 @@ export default function ContactActions({ compact = false, quotationSubject }) {
             )}`}
           >
             Request a quote
+          </Button>
+        )}
+        {auditionSubject && (
+          <Button
+            href={`mailto:${email}?subject=${encodeURIComponent(
+              auditionSubject
+            )}`}
+          >
+            Ask about a custom audition
           </Button>
         )}
       </Buttons>

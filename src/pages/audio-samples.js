@@ -14,6 +14,10 @@ import Lead from "../components/lead/lead";
 import Player from "../components/player/player";
 import { SectionMinorTitle } from "../components/type/heading";
 import ContactActions from "../components/contact-actions/contact-actions";
+import {
+  smoothRadioShowreel,
+  smoothRadioAudioObject,
+} from "../smooth-radio-showreel";
 
 import { accent } from "../theme";
 
@@ -111,6 +115,7 @@ const SectionCopy = ({
 );
 
 export const Section = ({
+  id,
   title,
   img,
   src,
@@ -139,7 +144,7 @@ export const Section = ({
   }, []);
 
   return (
-    <section id={title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}>
+    <section id={id ?? title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}>
       <SectionGrid className="lg:py-16 md:flex">
         {resi === 0 && (
           <>
@@ -214,14 +219,13 @@ const Intro = () => (
   <ShowreelsIntro className="m-auto lg:w-8/12 lg:text-lg">
     <p>
       Listen to Shirlie Randall’s professional British female voice-over demos,
-      including commercials, radio imaging, narration, continuity, jingles and
-      singing.
+      including commercials, radio imaging, sponsorship and promotions,
+      narration, continuity, jingles and singing.
     </p>
     <p>
-      With over 25 years’ experience, Shirlie is the female imaging voice for
-      Global’s Smooth Radio Network and has voiced sponsorships, promotions and
-      imaging for more than 25 UK radio stations, including Virgin Radio, The
-      Wireless Group and UKRD.
+      With over 25 years’ experience, Shirlie has voiced imaging, sponsorship
+      and promotions for more than 25 UK radio stations. She is a regular voice
+      for sponsorship and promotions on Global’s Smooth Radio Network.
     </p>
     <p>
       From bright, engaging commercials to warm narration and authoritative
@@ -246,8 +250,8 @@ const Showreels = ({ location }) => (
       <SEO
         title="British Female Voice-over Demos"
         pathname={location.pathname}
-        media={audioDemos}
-        description="Listen to Shirlie Randall’s British female voice-over demos for commercials, radio imaging, corporate narration, continuity, jingles and singing."
+        media={[...audioDemos, smoothRadioAudioObject]}
+        description="Listen to Shirlie Randall’s British female voice-over demos for commercials, radio imaging, radio sponsorship and promotions, narration and continuity."
       />
       <Lead title="Shirlie Randall — British Voice-over Demos" />
       <ShowreelsContainer className="pt-8 lg:py-16">
@@ -279,15 +283,26 @@ const Showreels = ({ location }) => (
             src={ImagingAudio}
           >
             <p>
-              The female imaging voice for Global’s Smooth Radio Network,
-              Shirlie brings pace, personality and polish to radio imaging,
-              sponsorship and promotions. Previous stations include Virgin
-              Radio, KMFM, The Wireless Group and UKRD.
+              Shirlie brings pace and personality to station imaging. Her wider
+              radio credits include Virgin Radio, KMFM, The Wireless Group and
+              UKRD.
             </p>
             <p>
               <a className="underline" href="/radio-imaging">
                 Explore Shirlie’s radio imaging services
               </a>
+              .
+            </p>
+          </Section>
+          <Section left={true} {...smoothRadioShowreel}>
+            <p>
+              Hear Shirlie’s sponsorship credits, programme trails and on-air
+              promotions for Global’s Smooth Radio Network.
+            </p>
+            <p>
+              <Link className="underline" to="/radio-sponsorship-promotions">
+                Explore radio sponsorship and promotions
+              </Link>
               .
             </p>
           </Section>

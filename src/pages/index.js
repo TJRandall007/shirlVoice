@@ -22,7 +22,7 @@ export default function IndexPage(props) {
         <SEO
           title="British Female Voice-over Artist"
           pathname={props.location.pathname}
-          description="Shirlie Randall is a warm, versatile British female voice-over artist with over 25 years’ experience in commercials, radio imaging, corporate narration and e-learning."
+          description="British female voice-over artist Shirlie Randall has over 25 years’ experience in commercials, radio imaging, sponsorship, promotions, narration and e-learning."
         />
         <Hero
           lead="Shirlie Randall"
@@ -30,8 +30,9 @@ export default function IndexPage(props) {
           supporting="Warm, versatile and broadcast-ready, with over 25 years’ experience."
         />
         <TrustLine className="text-center">
-          <Link to="/radio-imaging">
-            Female imaging voice for Global’s Smooth Radio Network
+          <Link to="/radio-sponsorship-promotions">
+            Regular sponsorship and promotions voice for Global’s Smooth Radio
+            Network
           </Link>{" "}
           · Trusted by Disney, Sky, NHS, Unilever and leading brands worldwide
         </TrustLine>
