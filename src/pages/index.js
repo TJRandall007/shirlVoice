@@ -12,7 +12,7 @@ import { Banner } from "../components/roadblock/banner";
 import { Contact } from "../components/roadblock/contact";
 import { ContainerDefault } from "../components/container/container";
 import { SectionTitle } from "../components/type/heading";
-import { accent, background, type } from "../theme";
+import { accent, accentMuted, background, font, type } from "../theme";
 import { services } from "../services";
 
 export default function IndexPage(props) {
@@ -22,7 +22,7 @@ export default function IndexPage(props) {
         <SEO
           title="British Female Voice-over Artist"
           pathname={props.location.pathname}
-          description="British female voice-over artist Shirlie Randall has over 25 years’ experience in commercials, radio imaging, sponsorship, promotions, narration and e-learning."
+          description="Shirlie Randall is a British female voice-over artist with 25+ years’ experience. Human voice-over for commercials, radio imaging, narration and e-learning."
         />
         <Hero
           lead="Shirlie Randall"
@@ -49,6 +49,40 @@ export default function IndexPage(props) {
           </ContainerDefault>
         </HomeServices>
         <Intro />
+        <PersonalApproach aria-labelledby="personal-approach-heading">
+          <ContainerDefault>
+            <PersonalCopy>
+              <h2 id="personal-approach-heading">
+                A real voice. A personal approach.
+              </h2>
+              <p>
+                For me, voice-over has always been about much more than simply
+                reading a script. It's understanding what you're trying to say,
+                who you're talking to and how you want them to feel.
+              </p>
+              <p>
+                Sometimes it's the smallest things that make the biggest
+                difference. A little warmth, a change of pace, a subtle touch of
+                humour or knowing when to give a line room to breathe.
+              </p>
+              <p>
+                Having worked with producers, broadcasters and brands for over
+                25 years, I understand how important it is to get those details
+                right. I love working with clients, taking direction and
+                exploring different ways to deliver a script until it feels just
+                right.
+              </p>
+              <p>
+                Every voice-over is personally performed and recorded by me in
+                my professional studio.
+              </p>
+              <p>
+                If you've got a project in mind,{" "}
+                <Link to="/contact">I'd love to hear about it.</Link>
+              </p>
+            </PersonalCopy>
+          </ContainerDefault>
+        </PersonalApproach>
         <Clients />
         <Banner
           text="Always friendly, happy to help and a joy to work with"
@@ -60,6 +94,53 @@ export default function IndexPage(props) {
     </Layout>
   );
 }
+
+const PersonalApproach = styled.section`
+  background: ${accentMuted}55;
+  color: ${type.default};
+  padding: clamp(2rem, 5vw, 3.75rem) 0;
+`;
+
+const PersonalCopy = styled.div`
+  max-width: 40rem;
+  margin: 0 auto;
+
+  h2 {
+    font-family: ${font.sans.family};
+    font-weight: ${font.sans.weight};
+    font-size: clamp(1.875rem, 4vw, 2.625rem);
+    line-height: 1.12;
+    margin-bottom: 1.15rem;
+
+    &::before {
+      content: "";
+      display: block;
+      width: 2.5rem;
+      height: 0.25rem;
+      margin-bottom: 0.9rem;
+      background: ${accent};
+    }
+  }
+
+  p {
+    line-height: 1.65;
+  }
+
+  p + p {
+    margin-top: 0.9rem;
+  }
+
+  a {
+    text-decoration: underline;
+    text-decoration-color: ${type.link};
+    text-underline-offset: 0.18em;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration-color: currentColor;
+    }
+  }
+`;
 
 const HomeServices = styled.section`
   padding: 1.75rem 0;
