@@ -3,15 +3,20 @@ import { Link } from "gatsby";
 import styled from "styled-components";
 
 import { ContainerDefault } from "../container/container";
+import { useAnalyticsConsent } from "../analytics-consent";
 import { background } from "../../theme";
 
-export default function Footer(props) {
+export default function Footer() {
+  const { openSettings } = useAnalyticsConsent();
   return (
     <FooterContainer className="py-4">
       <ContainerDefault>
         <FooterDetails>
           <span>© {new Date().getFullYear()} Shirlie Randall</span>
           <Link to="/privacy">Privacy Notice</Link>
+          <button type="button" onClick={openSettings}>
+            Cookie Settings
+          </button>
         </FooterDetails>
       </ContainerDefault>
     </FooterContainer>
@@ -30,7 +35,9 @@ const FooterDetails = styled.div`
   align-items: baseline;
   gap: 0.25rem 1rem;
 
-  a {
+  a,
+  button {
+    color: inherit;
     font-size: 0.875rem;
     text-decoration: underline;
     text-underline-offset: 0.15em;

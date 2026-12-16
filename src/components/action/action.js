@@ -4,13 +4,14 @@ import styled from "styled-components";
 
 import { accent, border, background, type } from "../../theme";
 
-export function Action({ to, value, classes, download = null }) {
+export function Action({ to, value, classes, download = null, onClick }) {
   if (download) {
     return (
       <ActionDefaultA
         href={to}
         className={`px-5 py-3 ${classes}`}
         download={download}
+        onClick={onClick}
       >
         {value}
       </ActionDefaultA>
@@ -22,6 +23,7 @@ export function Action({ to, value, classes, download = null }) {
       to={to}
       className={`px-5 py-3 ${classes}`}
       download={download}
+      onClick={onClick}
     >
       {value}
     </ActionDefault>

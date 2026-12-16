@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import styled from "styled-components";
 
 import { accent, border, type } from "../../theme";
+import { trackEvent } from "../../analytics";
 
 const email = "hello@shirlierandall.com";
 const phoneDisplay = "+44 (0) 7825 248481";
@@ -27,18 +28,27 @@ export default function ContactActions({
   return (
     <Wrapper className={compact ? "py-4" : "py-8"}>
       <Buttons>
-        <Button href={`mailto:${email}?subject=Voice-over%20enquiry`}>
+        <Button
+          href={`mailto:${email}?subject=Voice-over%20enquiry`}
+          onClick={() => trackEvent("email_click")}
+        >
           Email Shirlie
         </Button>
         <ButtonAsButton type="button" onClick={copyEmail}>
           {copied ? "Email copied" : "Copy email address"}
         </ButtonAsButton>
-        <Button href={`tel:${phoneHref}`}>Call {phoneDisplay}</Button>
+        <Button
+          href={`tel:${phoneHref}`}
+          onClick={() => trackEvent("telephone_click")}
+        >
+          Call {phoneDisplay}
+        </Button>
         {quotationSubject && (
           <Button
             href={`mailto:${email}?subject=${encodeURIComponent(
               quotationSubject
             )}`}
+            onClick={() => trackEvent("request_quote_click")}
           >
             Request a quote
           </Button>
@@ -48,12 +58,16 @@ export default function ContactActions({
             href={`mailto:${email}?subject=${encodeURIComponent(
               auditionSubject
             )}`}
+            onClick={() => trackEvent("custom_audition_click")}
           >
             Ask about a custom audition
           </Button>
         )}
       </Buttons>
-      <Email href={`mailto:${email}?subject=Voice-over%20enquiry`}>
+      <Email
+        href={`mailto:${email}?subject=Voice-over%20enquiry`}
+        onClick={() => trackEvent("email_click")}
+      >
         {email}
       </Email>
       <Status aria-live="polite">

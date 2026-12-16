@@ -3,6 +3,7 @@ import { useRecoilState } from "recoil";
 import styled from "styled-components";
 
 import { playerAtom } from "../../store";
+import { showreelName, trackEvent } from "../../analytics";
 
 import { accent, type } from "../../theme";
 
@@ -18,6 +19,7 @@ export default function Player(props) {
 
   const audioRef = useRef();
   const seekRef = useRef();
+  const started = useRef(false);
 
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(
@@ -149,8 +151,16 @@ export default function Player(props) {
           setPlayer(props.title);
           setPlaying(true);
         }}
+        onPlaying={() => {
+          if (started.current) return;
+          started.current = true;
+          trackEvent("showreel_play", {
+            showreel_name: showreelName(props.title),
+          });
+        }}
         onPause={() => setPlaying(false)}
         onEnded={() => {
+          started.current = false;
           setPlaying(false);
           if (typeof duration === "string") setTime(duration);
         }}

@@ -50,3 +50,17 @@ Before publishing:
 5. Inspect the changed URLs in Google Search Console after deployment.
 
 Do not commit `node_modules/`, `.cache/`, or `public/`.
+
+## Google Analytics
+
+GA4 runs on `https://shirlierandall.com` after analytics consent. Other origins
+can use `GATSBY_GA_TEST_MEASUREMENT_ID` with a separate test stream. Local
+previews without a test ID show the consent controls with collection disabled.
+
+Before publishing, turn off Enhanced Measurement for this site's GA4 web stream.
+Gatsby sends page views and the site sends its own interaction events. Automatic
+history tracking and automatic link measurement can duplicate those events or
+collect data beyond the site's explicit event parameters.
+
+For breakdowns by recording or service in GA4 reports, register `showreel_name`,
+`video_name` and `service_name` as event-scoped custom dimensions.

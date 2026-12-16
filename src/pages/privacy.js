@@ -61,8 +61,7 @@ const Privacy = ({ location }) => (
             <strong>Website.</strong> Vercel hosts the site and handles
             technical information such as IP addresses to serve pages and keep
             the site secure. Your browser remembers scroll positions in the
-            current tab so you can return to where you were. This site uses no
-            analytics or advertising trackers.
+            current tab so you can return to where you were.
           </li>
           <li>
             <strong>Email.</strong> My domain is set up to receive email through
@@ -84,6 +83,31 @@ const Privacy = ({ location }) => (
             live audio.
           </li>
         </ul>
+
+        <h2 id="analytics">Analytics cookies</h2>
+        <p>
+          With your consent, I use Google Analytics to understand how people
+          find and use the site. Google receives page names, referring sites,
+          basic device and visit information, and events such as showreel or
+          video plays, downloads and clicks on enquiry links. The site sends the
+          type of click and relevant service or sample name, without the email
+          address, telephone number or contents of an enquiry. I use this
+          information to improve the site. Advertising personalisation is turned
+          off.
+        </p>
+        <p>
+          Google Analytics uses first-party cookies (<code>_ga</code> and a
+          site-specific <code>_ga_…</code>) to distinguish browsers and visits.
+          They can last up to 90 days. This site stores your cookie choice in
+          your browser for up to six months. Use Cookie Settings in the footer
+          to change or withdraw consent at any time. If you withdraw consent,
+          the site removes its analytics cookies and stops collecting analytics
+          data.{" "}
+          <a href="https://policies.google.com/privacy?hl=en-GB">
+            Read Google’s privacy policy
+          </a>
+          .
+        </p>
 
         <h2>YouTube videos</h2>
         <p>

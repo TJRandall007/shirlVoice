@@ -15,6 +15,9 @@ import { ContainerDefault } from "../components/container/container";
 import Lead from "../components/lead/lead";
 import { SectionTitle, SectionMiniTitle } from "../components/type/heading";
 import ContactActions from "../components/contact-actions/contact-actions";
+import { useAnalyticsConsent } from "../components/analytics-consent";
+import { trackEvent } from "../analytics";
+import { loadYouTubePlayerApi } from "../youtube-player-api";
 
 import { accent } from "../theme";
 
@@ -31,9 +34,12 @@ export function VideoPlaybackProvider({ children }) {
 
 const VideoPlayer = ({ id, title }) => {
   const { activeId, setActiveId } = useContext(ActiveVideo);
+  const { accepted } = useAnalyticsConsent();
   const isActive = activeId === id;
   const focusTarget = useRef(null);
   const moveFocus = useRef(false);
+  const iframe = useRef(null);
+  const [videoSrc, setVideoSrc] = useState(null);
 
   useEffect(() => {
     if (moveFocus.current) {
@@ -42,8 +48,47 @@ const VideoPlayer = ({ id, title }) => {
     }
   }, [isActive]);
 
+  useEffect(() => {
+    if (!isActive || !videoSrc?.includes("enablejsapi=1")) return;
+    let attached = true;
+    let started = false;
+    let player;
+    const frame = iframe.current;
+    loadYouTubePlayerApi()
+      .then((YT) => {
+        if (!attached) return;
+        function trackPlayback(state) {
+          if (!attached) return;
+          if (state === YT.PlayerState.ENDED) started = false;
+          if (!started && state === YT.PlayerState.PLAYING) {
+            started = true;
+            trackEvent("video_play", { video_name: title });
+          }
+        }
+        player = new YT.Player(frame, {
+          events: {
+            onReady: ({ target }) => trackPlayback(target.getPlayerState()),
+            onStateChange: ({ data }) => trackPlayback(data),
+          },
+        });
+      })
+      .catch(() => {});
+    return () => {
+      attached = false;
+      if (!frame.isConnected) player?.destroy();
+    };
+  }, [isActive, title, videoSrc]);
+
   function toggleVideo() {
     moveFocus.current = true;
+    if (!isActive) {
+      const params = new URLSearchParams({ autoplay: "1" });
+      if (accepted) {
+        params.set("enablejsapi", "1");
+        params.set("origin", window.location.origin);
+      }
+      setVideoSrc(`https://www.youtube-nocookie.com/embed/${id}?${params}`);
+    }
     setActiveId(isActive ? null : id);
   }
 
@@ -52,7 +97,8 @@ const VideoPlayer = ({ id, title }) => {
       <VideoWrapper>
         {isActive ? (
           <iframe
-            src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`}
+            ref={iframe}
+            src={videoSrc}
             title={`${title} voice-over video featuring Shirlie Randall`}
             allow="autoplay; encrypted-media; picture-in-picture"
             allowFullScreen

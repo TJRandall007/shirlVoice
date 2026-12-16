@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import PropTypes from "prop-types";
 import { useStaticQuery, graphql } from "gatsby";
 import { ParallaxProvider } from "react-scroll-parallax";
@@ -6,11 +6,17 @@ import styled from "styled-components";
 
 import Header from "../header/header";
 import Footer from "../footer/footer";
+import { trackPageView } from "../../analytics";
 import "./layout.css";
 
 import { type } from "../../theme";
 
 const Layout = ({ location, children }) => {
+  const { pathname } = location;
+  useEffect(() => {
+    trackPageView(pathname);
+  }, [pathname]);
+
   const data = useStaticQuery(graphql`
     query SiteTitleQuery {
       site {
@@ -26,8 +32,8 @@ const Layout = ({ location, children }) => {
       <LayoutWrapper className="m-2 lg:m-4" style={{ position: "relative" }}>
         <Header
           siteTitle={data.site.siteMetadata?.title || `Title`}
-          abs={location.pathname === "/"}
-          path={location.pathname}
+          abs={pathname === "/"}
+          path={pathname}
         />
         <ContentWrapper>
           <main>{children}</main>

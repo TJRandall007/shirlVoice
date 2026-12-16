@@ -14,6 +14,7 @@ import Lead from "../components/lead/lead";
 import Player from "../components/player/player";
 import { SectionMinorTitle } from "../components/type/heading";
 import ContactActions from "../components/contact-actions/contact-actions";
+import { showreelName, trackEvent } from "../analytics";
 import {
   inStoreRadioShowreel,
   inStoreRadioAudioObject,
@@ -113,6 +114,11 @@ const SectionCopy = ({
         }
         to={download}
         download={true}
+        onClick={() =>
+          trackEvent("showreel_download", {
+            showreel_name: showreelName(title),
+          })
+        }
       />
     </div>
   </SectionGridCopy>
