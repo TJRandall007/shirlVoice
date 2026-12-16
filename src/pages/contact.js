@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "gatsby";
 import styled from "styled-components";
 
 import Layout from "../components/layout/layout";
@@ -17,6 +18,13 @@ const Intro = () => (
       discuss your voice-over project.
     </p>
     <ContactActions />
+    <p className="pb-4 text-sm">
+      Read my{" "}
+      <Link className="underline" to="/privacy">
+        Privacy Notice
+      </Link>{" "}
+      to see how I handle your enquiry and personal information.
+    </p>
   </ContactIntro>
 );
 
